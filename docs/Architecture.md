@@ -1,0 +1,44 @@
+# Architecture
+Components
+
+| Part | Technology | Responsibility |
+|------|-----------|----------------|
+| Frontend | React, Vite, Tailwind, React Router, Recharts | Screens, interview room, recording, reports |
+| Backend API | FastAPI, SQLAlchemy | Authentication, data, analysis pipeline, scoring |
+| Database | SQLite | Users, resumes, interviews, answers, reports |
+| Speech | FFmpeg, faster-whisper | Audio extraction and transcription |
+| Vision | OpenCV, MediaPipe | Frame sampling and face landmarks |
+| NLP / LLM | sentence-transformers, free-tier LLM through one wrapper | Question generation, answer evaluation, feedback |
+
+
+## Input rule
+Answers are given only as video recordings with audio. There is no text-answer mode.
+The browser's live captions are used only to help the AI decide on a follow-up question
+during the interview. They are not stored as the transcript. The final transcript always
+comes from faster-whisper.
+
+
+## Data flow
+1. The candidate registers, uploads a resume and optionally a job description.
+2. The backend extracts skills and calculates a resume-JD match.
+3. The backend generates interview questions (LLM, with a fallback question bank).
+4. In the interview room the AI asks each question aloud and the browser records the answer.
+5. Each recording is uploaded to the backend.
+6. The backend extracts the audio with FFmpeg and transcribes it with faster-whisper.
+7. Speech metrics, content metrics and video metrics are computed.
+8. Metrics are combined into a weighted confidence score with an explanation per component.
+9. The report, history and progress dashboard are shown to the candidate.
+10. Video files are deleted after analysis. Users can delete all their data.
+
+
+## Folder layout (grows as issues are completed)
+- backend/app: application code (config, main, and later models, routers, services)
+- backend/tests: automated tests
+
+
+
+backend/uploads: stored recordings and resumes (never committed)
+
+frontend/src: pages, components, api client
+
+docs: project documents

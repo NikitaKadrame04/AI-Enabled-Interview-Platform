@@ -216,3 +216,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+venv/
+node_modules/
+backend/uploads/
+*.db
+dist/
+.DS_Store
+.pytest_cache/
+*.pyc
+Thumbs.db
+
+backend/uploads/*
+!backend/uploads/.gitkeep
