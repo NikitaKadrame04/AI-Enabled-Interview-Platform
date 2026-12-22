@@ -42,3 +42,17 @@ backend/uploads: stored recordings and resumes (never committed)
 frontend/src: pages, components, api client
 
 docs: project documents
+
+
+## Database (SQLite through SQLAlchemy)
+
+Tables are created automatically when the backend starts. Later issues add more tables.
+
+| Table | Columns | Notes |
+|-------|---------|-------|
+| users | id, full_name, email (unique), password_hash, created_at | login data only; the password is stored as a hash |
+| profiles | id, user_id (unique, foreign key to users), target_role, experience_level, preferred_interview_type, updated_at | one profile per user; deleted together with the user |
+
+Allowed values: experience_level is fresher, junior, mid or senior. preferred_interview_type is technical, hr, behavioral, situational or mixed.
+
+During development, if a column is added or renamed, delete `backend/app.db` and restart the backend.
