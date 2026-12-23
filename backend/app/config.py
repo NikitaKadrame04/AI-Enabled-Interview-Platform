@@ -1,11 +1,14 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# The backend folder is one level above this "app" folder.
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 ENV_FILE = BACKEND_DIR / ".env"
+
+# Only for development. Production refuses to start with this value.
+DEFAULT_SECRET_KEY = "dev-only-secret-change-me-before-deploying-0123456789"
 
 
 class Settings(BaseSettings):
@@ -18,11 +21,29 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "AI Interview Platform API"
-    environment: str = "development"
+    environment: str = "development"  # "development" or "production"
     frontend_origin: str = "http://localhost:5173"
-    # Default: an absolute path to backend/app.db, so it does not matter
-    # which folder you start the server from.
     database_url: str = f"sqlite:///{(BACKEND_DIR / 'app.db').as_posix()}"
+
+    # Authentication
+    secret_key: str = DEFAULT_SECRET_KEY
+    access_token_expire_minutes: int = 720  # 12 hours
+
+    # Failed-login limiter: after this many failures within the window,
+    # that email is blocked for the lock period.
+    login_max_attempts: int = 5
+    login_window_minutes: int = 10
+    login_lock_minutes: int = 10
+
+    @model_validator(mode="after")
+    def check_production_secret(self):
+        if self.environment == "production" and (
+            self.secret_key == DEFAULT_SECRET_KEY or len(self.secret_key) < 32
+        ):
+            raise ValueError(
+                "SECRET_KEY must be a random value of at least 32 characters when ENVIRONMENT=production"
+            )
+        return self
 
 
 @lru_cache
