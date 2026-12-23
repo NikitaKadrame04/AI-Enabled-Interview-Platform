@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import models  # noqa: F401  (importing registers the tables with Base)
 from app.config import get_settings
 from app.database import Base, engine
+from app.routers import auth
 
 settings = get_settings()
 
@@ -37,6 +38,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 
 @app.get("/health", tags=["system"])
 def health_check():

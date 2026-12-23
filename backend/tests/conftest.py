@@ -1,9 +1,12 @@
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app import models  # noqa: F401  (registers the tables)
-from app.database import Base, create_db_engine
+from app.database import Base, create_db_engine, get_db
+from app.main import app
+from app.throttle import login_throttle
 
 
 @pytest.fixture
@@ -22,3 +25,23 @@ def db_session(db_engine):
         yield session
     finally:
         session.close()
+
+
+@pytest.fixture
+def client(db_session):
+    """An API test client whose database is the temporary test database."""
+
+    def override_get_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = override_get_db
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture(autouse=True)
+def reset_login_throttle():
+    """Failed-login counts must not leak from one test to the next."""
+    login_throttle.reset_all()
+    yield
+    login_throttle.reset_all()
