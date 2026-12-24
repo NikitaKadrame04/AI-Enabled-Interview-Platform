@@ -7,6 +7,7 @@ from app import models  # noqa: F401  (registers the tables)
 from app.database import Base, create_db_engine, get_db
 from app.main import app
 from app.throttle import login_throttle
+from app.config import get_settings
 
 
 @pytest.fixture
@@ -62,3 +63,9 @@ def make_headers(client):
         return {"Authorization": f"Bearer {token}"}
 
     return _make
+
+
+@pytest.fixture(autouse=True)
+def isolated_upload_dir(tmp_path, monkeypatch):
+    """Every test stores uploaded files in its own temporary folder, never in backend/uploads."""
+    monkeypatch.setattr(get_settings(), "upload_dir", tmp_path / "uploads")

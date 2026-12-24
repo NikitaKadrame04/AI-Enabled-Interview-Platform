@@ -8,3 +8,6 @@ sqlalchemy
 bcrypt
 pyjwt
 email-validator
+pdfplumber
+python-docx
+python-multipart

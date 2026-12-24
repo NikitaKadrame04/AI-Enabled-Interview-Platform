@@ -1,0 +1,119 @@
+{
+  "format": "Each entry is 'canonical|alias|alias'. A leading ^ means match case-sensitively exactly as written. A leading ~ means the canonical word itself is too common, so match only the aliases.",
+  "categories": {
+    "programming": [
+      "python", "java", "javascript|js|ecmascript", "typescript|ts", "^C|C language|C programming",
+      "c++|cpp", "c#|csharp|c sharp", "~go|golang|go language|go programming", "^Rust", "^Swift",
+      "kotlin", "php", "^Ruby", "^R|R language|R programming", "matlab", "scala", "perl", "dart",
+      "bash|shell scripting|shell script", "powershell", "sql|structured query language",
+      "pl/sql|plsql", "t-sql|tsql", "assembly language|assembly programming", "vba", "lua",
+      "haskell", "julia", "objective-c", "groovy", "solidity", "verilog", "vhdl", "cobol",
+      "fortran", "lisp", "elixir", "clojure", "f#|fsharp", "visual basic|vb.net"
+    ],
+    "web": [
+      "html|html5", "css|css3", "sass|scss", "react|react.js|reactjs", "redux",
+      "next.js|nextjs|next js", "angular|angularjs|angular.js", "vue.js|vue|vuejs", "svelte",
+      "jquery", "bootstrap", "tailwind css|tailwindcss|tailwind", "material ui|mui",
+      "node.js|nodejs|node", "express.js|expressjs|express js", "nestjs|nest.js", "django",
+      "flask", "fastapi", "spring boot|springboot", "spring|spring framework", "hibernate",
+      "asp.net|asp.net core", "laravel", "ruby on rails|ror", "graphql",
+      "rest api|restful api|rest apis|restful apis", "websockets|websocket", "grpc", "json",
+      "xml", "ajax", "webpack", "vite", "babel", "responsive design|responsive web design",
+      "progressive web apps|pwa", "microservices|microservice architecture",
+      "jwt|json web token", "oauth|oauth2|oauth 2.0",
+      "single page application|single-page application", "web accessibility|wcag",
+      "seo|search engine optimization", "wordpress", ".net|dotnet|.net core|.net framework"
+    ],
+    "data_and_ai": [
+      "machine learning|ml", "deep learning", "artificial intelligence|ai",
+      "natural language processing|nlp", "computer vision", "opencv", "mediapipe", "tensorflow",
+      "keras", "pytorch", "scikit-learn|sklearn|scikit learn", "pandas", "numpy", "scipy",
+      "matplotlib", "seaborn", "plotly", "jupyter|jupyter notebook",
+      "data analysis|data analytics", "data visualization|data visualisation",
+      "data cleaning|data wrangling|data preprocessing", "feature engineering",
+      "statistics|statistical analysis", "hypothesis testing", "linear regression",
+      "logistic regression", "classification", "clustering", "k-means|kmeans", "random forest",
+      "decision trees|decision tree", "svm|support vector machine", "xgboost", "lightgbm",
+      "neural networks|neural network", "cnn|convolutional neural network",
+      "rnn|recurrent neural network", "lstm", "transformers|transformer models", "bert",
+      "llm|large language models|large language model", "generative ai|genai",
+      "prompt engineering", "langchain", "hugging face|huggingface", "spacy", "nltk",
+      "word2vec", "sentiment analysis", "text classification", "named entity recognition|ner",
+      "speech recognition", "speech-to-text|speech to text", "whisper|faster-whisper",
+      "reinforcement learning", "time series|time series analysis", "a/b testing|ab testing",
+      "power bi|powerbi", "tableau", "^Excel|MS Excel|Microsoft Excel", "google sheets", "etl",
+      "data warehousing|data warehouse", "big data", "spark|apache spark|pyspark", "hadoop",
+      "kafka|apache kafka", "airflow|apache airflow", "dbt", "mlops", "statsmodels"
+    ],
+    "databases": [
+      "mysql", "postgresql|postgres", "sqlite", "mongodb|mongo", "redis",
+      "oracle database|oracle db|oracle", "microsoft sql server|sql server|mssql", "mariadb",
+      "cassandra", "dynamodb", "firebase", "firestore", "elasticsearch", "neo4j", "snowflake",
+      "bigquery", "supabase", "nosql", "database design|database management|dbms",
+      "rdbms|relational database", "sqlalchemy", "orm|object relational mapping"
+    ],
+    "cloud_and_devops": [
+      "aws|amazon web services", "azure|microsoft azure", "google cloud|gcp|google cloud platform",
+      "docker", "kubernetes|k8s", "terraform", "ansible", "jenkins", "github actions",
+      "gitlab ci|gitlab ci/cd", "ci/cd|cicd|continuous integration", "linux", "ubuntu", "unix",
+      "nginx", "apache|apache http server|apache2", "ec2|aws ec2", "s3|aws s3",
+      "aws lambda", "serverless", "heroku", "vercel", "netlify", "cloudflare", "prometheus",
+      "grafana", "datadog", "devops", "infrastructure as code|iac", "load balancing",
+      "tcp/ip", "dns", "http|https", "ssl/tls|tls", "vpn", "virtualization|vmware", "helm",
+      "openshift"
+    ],
+    "tools_and_practices": [
+      "git", "github", "gitlab", "bitbucket", "jira", "confluence", "trello", "slack", "notion",
+      "postman", "swagger|openapi", "vs code|visual studio code", "visual studio",
+      "intellij|intellij idea", "pycharm", "eclipse", "figma", "adobe xd",
+      "photoshop|adobe photoshop", "canva", "agile", "scrum", "kanban", "waterfall",
+      "sdlc|software development life cycle", "version control", "code review",
+      "pair programming", "tdd|test driven development", "bdd", "uml", "design patterns",
+      "object oriented programming|oop|oops", "functional programming", "solid principles",
+      "system design", "api design", "clean code", "refactoring", "debugging",
+      "technical documentation"
+    ],
+    "testing": [
+      "unit testing", "integration testing", "pytest", "unittest", "jest", "mocha", "selenium",
+      "cypress", "playwright", "junit", "testng", "manual testing",
+      "automation testing|test automation", "load testing", "jmeter",
+      "qa|quality assurance", "regression testing", "api testing",
+      "test cases|test case writing", "bug tracking"
+    ],
+    "cs_fundamentals": [
+      "data structures|data structures and algorithms|dsa", "algorithms",
+      "operating systems|operating system", "computer networks|computer networking",
+      "software engineering", "compiler design", "computer architecture",
+      "discrete mathematics", "linear algebra", "probability", "calculus",
+      "multithreading|concurrency", "parallel computing", "distributed systems",
+      "cryptography", "cybersecurity|cyber security|information security", "encryption",
+      "penetration testing|ethical hacking", "owasp", "embedded systems",
+      "iot|internet of things", "robotics", "blockchain"
+    ],
+    "mobile": [
+      "android|android development|android app development", "ios|ios development",
+      "react native", "flutter", "xamarin", "swiftui", "jetpack compose",
+      "mobile app development|mobile development", "android studio", "xcode"
+    ],
+    "business_and_design": [
+      "business analysis", "requirements gathering", "product management", "digital marketing",
+      "content writing", "financial analysis", "accounting", "tally", "sap", "erp",
+      "salesforce", "crm", "ui/ux design|ui ux|user experience|user interface design",
+      "wireframing", "prototyping", "user research", "data entry", "supply chain", "six sigma",
+      "autocad", "solidworks"
+    ],
+    "soft_skills": [
+      "communication|communication skills|verbal communication|written communication",
+      "leadership|leadership skills", "teamwork|team work|team player|collaboration",
+      "problem solving|problem-solving|analytical skills|analytical thinking",
+      "critical thinking", "time management", "adaptability|flexibility", "creativity",
+      "decision making|decision-making", "conflict resolution", "negotiation",
+      "presentation skills|public speaking", "project management", "stakeholder management",
+      "mentoring|coaching", "emotional intelligence", "attention to detail", "work ethic",
+      "customer service|client handling", "interpersonal skills", "active listening",
+      "self-motivation|self motivated", "multitasking",
+      "organizational skills|organisational skills", "storytelling", "research skills",
+      "strategic thinking"
+    ]
+  }
+}

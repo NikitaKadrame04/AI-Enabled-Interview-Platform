@@ -79,6 +79,7 @@ wrong email and wrong password give the same error message.
 |--------|------|---------|
 | GET | /profile/me | Name, email, target role, experience level, preferred interview type of the logged-in user |
 | PUT | /profile/me | Replace name and the three preferences (invalid levels or types return 422) |
+| resumes | id, user_id (foreign key to users), original_name, stored_name, raw_text, skills, sections, experience_years, created_at | one user may keep up to 5; deleted together with the user |
 
 There is no user id in the URL, so a user can only read and edit their own profile.
 
@@ -89,3 +90,17 @@ There is no user id in the URL, so a user can only read and edit their own profi
 3. On page load `AuthProvider` calls `/auth/me` to restore the session.
 4. If the server returns 401 for a request that carried a token, the user is logged out.
 5. `ProtectedRoute` sends logged-out visitors to `/login` and returns them to the page they wanted.
+
+## Resume processing
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | /resume/upload | Upload a PDF or DOCX (max 5 MB); returns extracted skills, sections and years of experience |
+| GET | /resume | List the user's resumes |
+| GET | /resume/{id} | Details of one resume |
+| DELETE | /resume/{id} | Delete the resume and its file |
+
+Flow: the file is checked by extension, content signature and size, stored under a random name in
+`backend/uploads/resumes`, converted to text (pdfplumber for PDF, python-docx for DOCX), and then analysed with
+the catalogue in `backend/app/data/skills.json`. Scanned-image PDFs are rejected because OCR is out of scope.
+Skill, experience and section extraction is keyword-based and approximate.

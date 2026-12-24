@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -30,6 +30,10 @@ class User(Base):
         back_populates="user", uselist=False, cascade="all, delete-orphan"
     )
 
+    resumes: Mapped[list["Resume"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+
 
 class Profile(Base):
     """Interview preferences of one user."""
@@ -48,3 +52,21 @@ class Profile(Base):
     )
 
     user: Mapped["User"] = relationship(back_populates="profile")
+
+
+class Resume(Base):
+    """An uploaded resume and what was extracted from it."""
+
+    __tablename__ = "resumes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    original_name: Mapped[str] = mapped_column(String(255))  # shown to the user, never used as a path
+    stored_name: Mapped[str] = mapped_column(String(100), unique=True)  # random name on disk
+    raw_text: Mapped[str] = mapped_column(Text)
+    skills: Mapped[list] = mapped_column(JSON, default=list)
+    sections: Mapped[list] = mapped_column(JSON, default=list)
+    experience_years: Mapped[int | None] = mapped_column(default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    user: Mapped["User"] = relationship(back_populates="resumes")
