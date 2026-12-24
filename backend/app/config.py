@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     login_max_attempts: int = 5
     login_window_minutes: int = 10
     login_lock_minutes: int = 10
+    
+    # Uploads
+    upload_dir: Path = BACKEND_DIR / "uploads"
+    max_resume_mb: int = 5
+    max_resumes_per_user: int = 5
 
     @model_validator(mode="after")
     def check_production_secret(self):

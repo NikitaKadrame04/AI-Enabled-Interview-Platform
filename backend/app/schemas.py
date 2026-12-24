@@ -106,3 +106,22 @@ class ProfileUpdate(BaseModel):
         if value is not None and value not in INTERVIEW_TYPES:
             raise ValueError(f"Interview type must be one of: {', '.join(INTERVIEW_TYPES)}")
         return value
+
+
+class ResumeSummary(BaseModel):
+    id: int
+    original_name: str
+    experience_years: int | None
+    skill_count: int
+    created_at: datetime
+
+
+class ResumeDetail(BaseModel):
+    id: int
+    original_name: str
+    experience_years: int | None
+    skills: list[str]
+    sections: list[str]
+    text_length: int
+    text_preview: str  # the first 300 characters only; the full text stays on the server
+    created_at: datetime
