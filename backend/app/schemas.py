@@ -3,6 +3,16 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
+from app.models import EXPERIENCE_LEVELS, INTERVIEW_TYPES
+
+
+def clean_full_name(value: str) -> str:
+    """Trim and collapse repeated spaces, then require at least 2 characters."""
+    value = " ".join(value.split())
+    if len(value) < 2:
+        raise ValueError("Name must have at least 2 characters")
+    return value
+
 
 class RegisterIn(BaseModel):
     full_name: str = Field(min_length=2, max_length=100)
@@ -12,10 +22,7 @@ class RegisterIn(BaseModel):
     @field_validator("full_name")
     @classmethod
     def clean_name(cls, value: str) -> str:
-        value = " ".join(value.split())  # trim and collapse repeated spaces
-        if len(value) < 2:
-            raise ValueError("Name must have at least 2 characters")
-        return value
+        return clean_full_name(value)
 
     @field_validator("email")
     @classmethod
@@ -55,3 +62,47 @@ class UserOut(BaseModel):
     email: str
     created_at: datetime
     # No password_hash here, so it can never leak in a response.
+
+
+class ProfileOut(BaseModel):
+    full_name: str
+    email: str
+    target_role: str | None
+    experience_level: str | None
+    preferred_interview_type: str | None
+
+
+class ProfileUpdate(BaseModel):
+    """PUT replaces all four fields. Optional ones can be sent as null to clear them."""
+
+    full_name: str = Field(min_length=2, max_length=100)
+    target_role: str | None = Field(default=None, max_length=100)
+    experience_level: str | None = None
+    preferred_interview_type: str | None = None
+
+    @field_validator("full_name")
+    @classmethod
+    def clean_name(cls, value: str) -> str:
+        return clean_full_name(value)
+
+    @field_validator("target_role")
+    @classmethod
+    def clean_role(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = " ".join(value.split())
+        return value or None  # a blank role means "not set"
+
+    @field_validator("experience_level")
+    @classmethod
+    def check_level(cls, value: str | None) -> str | None:
+        if value is not None and value not in EXPERIENCE_LEVELS:
+            raise ValueError(f"Experience level must be one of: {', '.join(EXPERIENCE_LEVELS)}")
+        return value
+
+    @field_validator("preferred_interview_type")
+    @classmethod
+    def check_type(cls, value: str | None) -> str | None:
+        if value is not None and value not in INTERVIEW_TYPES:
+            raise ValueError(f"Interview type must be one of: {', '.join(INTERVIEW_TYPES)}")
+        return value

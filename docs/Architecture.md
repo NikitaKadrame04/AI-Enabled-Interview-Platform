@@ -71,3 +71,21 @@ Private endpoints use the `get_current_user` dependency in `backend/app/security
 
 Rules: email is stored in lower case; password is 8 to 72 bytes with at least one letter and one digit;
 wrong email and wrong password give the same error message.
+
+
+## Profile
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | /profile/me | Name, email, target role, experience level, preferred interview type of the logged-in user |
+| PUT | /profile/me | Replace name and the three preferences (invalid levels or types return 422) |
+
+There is no user id in the URL, so a user can only read and edit their own profile.
+
+## Frontend authentication flow
+
+1. Login or register calls the API, which returns a token. The token is saved in `localStorage`.
+2. `src/api/client.js` adds the token to every request.
+3. On page load `AuthProvider` calls `/auth/me` to restore the session.
+4. If the server returns 401 for a request that carried a token, the user is logged out.
+5. `ProtectedRoute` sends logged-out visitors to `/login` and returns them to the page they wanted.

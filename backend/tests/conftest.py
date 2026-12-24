@@ -45,3 +45,20 @@ def reset_login_throttle():
     login_throttle.reset_all()
     yield
     login_throttle.reset_all()
+
+
+@pytest.fixture
+def make_headers(client):
+    """Returns a function that registers and logs in a user, and gives the Authorization header."""
+
+    def _make(email="asha@example.com", full_name="Asha Rao"):
+        client.post(
+            "/auth/register",
+            json={"full_name": full_name, "email": email, "password": "Password1"},
+        )
+        token = client.post(
+            "/auth/login", json={"email": email, "password": "Password1"}
+        ).json()["access_token"]
+        return {"Authorization": f"Bearer {token}"}
+
+    return _make
