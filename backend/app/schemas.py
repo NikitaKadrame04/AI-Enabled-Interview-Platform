@@ -125,3 +125,60 @@ class ResumeDetail(BaseModel):
     text_length: int
     text_preview: str  # the first 300 characters only; the full text stays on the server
     created_at: datetime
+
+
+
+class JobDescriptionCreate(BaseModel):
+    title: str = Field(min_length=2, max_length=150)
+    text: str = Field(min_length=50, max_length=10000)
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if len(value) < 2:
+            raise ValueError("Title must have at least 2 characters")
+        return value
+
+    @field_validator("text")
+    @classmethod
+    def clean_text(cls, value: str) -> str:
+        value = value.replace("\r\n", "\n").replace("\r", "\n").strip()
+        if len(value) < 50:
+            raise ValueError("The job description must have at least 50 characters")
+        return value
+
+
+class JobDescriptionSummary(BaseModel):
+    id: int
+    title: str
+    skill_count: int
+    required_experience_years: int | None
+    created_at: datetime
+
+
+class JobDescriptionDetail(BaseModel):
+    id: int
+    title: str
+    text: str
+    skills: list[str]
+    required_experience_years: int | None
+    created_at: datetime
+
+
+class MatchResult(BaseModel):
+    resume_id: int
+    job_id: int
+    match_score: int  # 0 to 100
+    label: str
+    skill_coverage: float | None  # share of the job's skills found on the resume; None if the job lists none
+    semantic_similarity: float  # 0 to 1
+    similarity_method: str  # "embeddings" or "tfidf"
+    matched_skills: list[str]
+    missing_skills: list[str]
+    extra_skills: list[str]
+    suggested_topics: list[str]
+    resume_experience_years: int | None
+    required_experience_years: int | None
+    experience_gap_years: int | None
+    notes: list[str]

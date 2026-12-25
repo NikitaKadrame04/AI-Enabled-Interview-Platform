@@ -58,15 +58,27 @@ def skill_names() -> list[str]:
     return list(_load()[1])
 
 
-def extract_skills(text: str) -> list[str]:
-    """Return the canonical names of all known skills found in the text, sorted."""
-    found: set[str] = set()
+def find_skill_positions(text: str) -> dict[str, int]:
+    """Map each known skill found in the text to the position of its first mention."""
+    first: dict[str, int] = {}
     for regex, mapping, lowercase_keys in _load()[0]:
         for match in regex.finditer(text):
             key = match.group(0).lower() if lowercase_keys else match.group(0)
-            found.add(mapping[key])
-    return sorted(found)
+            canonical = mapping[key]
+            if canonical not in first or match.start() < first[canonical]:
+                first[canonical] = match.start()
+    return first
 
+
+def extract_skills(text: str) -> list[str]:
+    """Return the canonical names of all known skills found in the text, sorted."""
+    return sorted(find_skill_positions(text))
+
+
+def extract_skills_in_order(text: str) -> list[str]:
+    """Same skills, but in the order they are first mentioned (earlier usually means more important)."""
+    positions = find_skill_positions(text)
+    return sorted(positions, key=positions.get)
 
 _YEARS = re.compile(r"(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)\b", re.IGNORECASE)
 
