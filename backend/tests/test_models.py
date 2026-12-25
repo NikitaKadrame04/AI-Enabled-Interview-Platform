@@ -10,7 +10,9 @@ def make_user(email="asha@example.com"):
 
 
 def test_tables_are_created(db_engine):
-    assert sorted(inspect(db_engine).get_table_names()) == ["profiles", "resumes", "users"]
+        assert sorted(inspect(db_engine).get_table_names()) == [
+        "job_descriptions", "profiles", "resumes", "users",
+    ]
 
 
 def test_create_user_with_profile(db_session):

@@ -6,6 +6,7 @@ import { Button } from './ui'
 const LINKS = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/profile', label: 'Profile' },
+  { to: '/resume-jobs', label: 'Resume and JD' },
 ]
 
 export default function Layout() {

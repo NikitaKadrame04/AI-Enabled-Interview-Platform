@@ -69,3 +69,9 @@ def make_headers(client):
 def isolated_upload_dir(tmp_path, monkeypatch):
     """Every test stores uploaded files in its own temporary folder, never in backend/uploads."""
     monkeypatch.setattr(get_settings(), "upload_dir", tmp_path / "uploads")
+
+
+@pytest.fixture(autouse=True)
+def keyword_similarity_only(monkeypatch):
+    """Tests never download or load the embedding model; they use the TF-IDF method."""
+    monkeypatch.setattr(get_settings(), "use_embeddings", False)

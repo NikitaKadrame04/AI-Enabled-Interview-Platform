@@ -2,9 +2,9 @@ from app.services.skill_extractor import (
     detect_sections,
     extract_experience_years,
     extract_skills,
+    extract_skills_in_order,
     skill_names,
 )
-
 
 def test_java_does_not_match_javascript():
     assert extract_skills("Built apps in JavaScript.") == ["javascript"]
@@ -65,3 +65,9 @@ def test_skill_catalogue_is_valid_and_large_enough():
     names = skill_names()  # loading raises ValueError on duplicates or conflicting aliases
     assert len(names) >= 300
     assert len(names) == len(set(names))
+
+
+def test_skills_in_order_of_first_mention():
+    text = "We need SQL first, then Python, and later SQL again with Docker."
+    assert extract_skills_in_order(text) == ["sql", "python", "docker"]
+    assert extract_skills(text) == ["docker", "python", "sql"]  # extract_skills stays alphabetical

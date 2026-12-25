@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     upload_dir: Path = BACKEND_DIR / "uploads"
     max_resume_mb: int = 5
     max_resumes_per_user: int = 5
+    
+    # Job descriptions and matching
+    max_job_descriptions_per_user: int = 10
+    use_embeddings: bool = True
 
     @model_validator(mode="after")
     def check_production_secret(self):

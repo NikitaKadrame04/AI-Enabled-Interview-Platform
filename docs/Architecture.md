@@ -80,6 +80,7 @@ wrong email and wrong password give the same error message.
 | GET | /profile/me | Name, email, target role, experience level, preferred interview type of the logged-in user |
 | PUT | /profile/me | Replace name and the three preferences (invalid levels or types return 422) |
 | resumes | id, user_id (foreign key to users), original_name, stored_name, raw_text, skills, sections, experience_years, created_at | one user may keep up to 5; deleted together with the user |
+| job_descriptions | id, user_id (foreign key to users), title, raw_text, skills, required_experience_years, created_at | up to 10 per user; deleted together with the user |
 
 There is no user id in the URL, so a user can only read and edit their own profile.
 
@@ -104,3 +105,19 @@ Flow: the file is checked by extension, content signature and size, stored under
 `backend/uploads/resumes`, converted to text (pdfplumber for PDF, python-docx for DOCX), and then analysed with
 the catalogue in `backend/app/data/skills.json`. Scanned-image PDFs are rejected because OCR is out of scope.
 Skill, experience and section extraction is keyword-based and approximate.
+
+## Job descriptions and matching
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | /jobs | Save a pasted job description; skills and required years are extracted |
+| GET | /jobs | List the user's job descriptions |
+| GET | /jobs/{id} | One job description with its skills |
+| DELETE | /jobs/{id} | Delete it |
+| GET | /jobs/{id}/match?resume_id=N | Compare a resume with the job |
+
+Match score = 60% skill coverage (share of the job's skills found on the resume) + 40% text similarity.
+Text similarity uses the `all-MiniLM-L6-v2` model, and falls back to TF-IDF keyword similarity when the
+model cannot be loaded. If the job lists no known skills, the score is text similarity only. Missing skills
+keep the order in which the job mentions them, and the first eight become the suggested topics for
+question generation. The frontend page is `/resume-jobs`.

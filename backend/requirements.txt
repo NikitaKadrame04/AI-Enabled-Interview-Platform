@@ -11,3 +11,5 @@ email-validator
 pdfplumber
 python-docx
 python-multipart
+scikit-learn
+sentence-transformers
