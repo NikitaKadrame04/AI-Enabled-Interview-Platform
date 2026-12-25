@@ -1,0 +1,186 @@
+{
+  "format": "Each question is [difficulty, text]. Difficulty is easy, medium or hard. Questions are written to be answered out loud. Skill names must be canonical names from skills.json.",
+  "types": {
+    "hr": [
+      ["easy", "Please introduce yourself and tell me a little about your background."],
+      ["easy", "Why are you interested in this role?"],
+      ["easy", "What are your key strengths?"],
+      ["easy", "What do you do outside of your studies or work, and what do you enjoy about it?"],
+      ["medium", "What is one weakness you are working on, and what are you doing about it?"],
+      ["medium", "Where do you see yourself in five years?"],
+      ["medium", "Why should we hire you over other candidates?"],
+      ["medium", "What kind of work environment helps you do your best work?"],
+      ["medium", "What do you know about our industry, and what interests you about it?"],
+      ["hard", "Tell me about a career decision you made that you would make differently today."],
+      ["hard", "If we offered you the role, what would you want to learn in your first three months, and how would you go about it?"],
+      ["hard", "What would you do if you realised this role was not what you expected after joining?"]
+    ],
+    "behavioral": [
+      ["easy", "Tell me about a project you are proud of and your role in it."],
+      ["easy", "Describe a time you worked well as part of a team."],
+      ["easy", "Tell me about something new you learned recently and how you learned it."],
+      ["medium", "Describe a time you faced a difficult problem. How did you solve it?"],
+      ["medium", "Tell me about a time you made a mistake. What happened and what did you do next?"],
+      ["medium", "Describe a time you had to meet a tight deadline. How did you manage your time?"],
+      ["medium", "Tell me about a time you received critical feedback. How did you respond?"],
+      ["medium", "Give an example of a time you took the initiative without being asked."],
+      ["hard", "Describe a time you disagreed with a teammate. How did you resolve it?"],
+      ["hard", "Tell me about a time you failed to reach a goal. What did you learn from it?"],
+      ["hard", "Describe a time you had to persuade others to accept your idea."],
+      ["hard", "Tell me about a time you had to handle several priorities at once and could not finish them all."]
+    ],
+    "situational": [
+      ["easy", "Your teammate is stuck on a task and asks you for help, but you are busy with your own work. What do you do?"],
+      ["easy", "You are given a task and the instructions are unclear. What would you do first?"],
+      ["medium", "You realise you will miss a deadline. Whom do you tell, and what do you say?"],
+      ["medium", "Two team members disagree on how to build a feature. How would you help the team decide?"],
+      ["medium", "You find a mistake in work you already submitted. What do you do?"],
+      ["medium", "A project requirement changes suddenly when you are halfway done. How do you respond?"],
+      ["medium", "You are asked to learn a tool you have never used, and you have only a week. How do you approach it?"],
+      ["hard", "A senior colleague asks you to do something you believe is the wrong approach. How do you handle it?"],
+      ["hard", "You are given two urgent tasks by two different managers, and you cannot finish both on time. What do you do?"],
+      ["hard", "A client is unhappy with the result and blames your team. How do you handle the conversation?"]
+    ],
+    "technical": [
+      ["easy", "What is the difference between a compiler and an interpreter?"],
+      ["easy", "What is the difference between a process and a thread?"],
+      ["easy", "What is a database index, and why is it used?"],
+      ["easy", "What is the difference between an array and a linked list?"],
+      ["medium", "How does the internet deliver a web page when you type an address into a browser?"],
+      ["medium", "What is the difference between authentication and authorization?"],
+      ["medium", "Explain what an API is and give an example of how you used one."],
+      ["medium", "What is the difference between SQL and NoSQL databases, and when would you choose each?"],
+      ["medium", "What is version control, and why do teams use it?"],
+      ["hard", "What is a deadlock, and how can it be prevented?"],
+      ["hard", "How would you design a URL shortener? Walk me through the main parts."],
+      ["hard", "How would you find out why a web application has suddenly become slow?"]
+    ]
+  },
+  "skills": {
+    "python": [
+      ["easy", "What is the difference between a list and a tuple in Python?"],
+      ["medium", "What are decorators in Python, and when would you use one?"],
+      ["hard", "Explain how the Global Interpreter Lock affects multithreaded Python programs, and what you can do about it."]
+    ],
+    "java": [
+      ["easy", "What is the difference between an interface and an abstract class in Java?"],
+      ["medium", "How does garbage collection work in Java?"],
+      ["hard", "Explain how a HashMap works internally in Java, including what happens on a collision."]
+    ],
+    "javascript": [
+      ["easy", "What is the difference between let, const and var in JavaScript?"],
+      ["medium", "What is a closure in JavaScript? Give a practical example."],
+      ["hard", "Explain the JavaScript event loop and how it handles asynchronous code."]
+    ],
+    "typescript": [
+      ["easy", "What does TypeScript add on top of JavaScript?"],
+      ["medium", "What is the difference between an interface and a type alias in TypeScript?"],
+      ["hard", "What are generics in TypeScript, and how do they make code safer and reusable?"]
+    ],
+    "c++": [
+      ["easy", "What is the difference between a pointer and a reference in C++?"],
+      ["medium", "What is the difference between stack memory and heap memory in C++?"],
+      ["hard", "What is RAII in C++, and how do smart pointers help avoid memory leaks?"]
+    ],
+    "sql": [
+      ["easy", "What is the difference between an inner join and a left join?"],
+      ["medium", "What is the difference between WHERE and HAVING in SQL?"],
+      ["hard", "How would you find and fix a slow SQL query?"]
+    ],
+    "mongodb": [
+      ["easy", "What is a document in MongoDB, and how does it differ from a row in a relational table?"],
+      ["medium", "When would you embed related data in a MongoDB document, and when would you reference it?"],
+      ["hard", "How does indexing work in MongoDB, and how would you check whether a query uses an index?"]
+    ],
+    "react": [
+      ["easy", "What is the difference between props and state in React?"],
+      ["medium", "How does the useEffect hook work, and what is the dependency array for?"],
+      ["hard", "How would you find and fix unnecessary re-renders in a React application?"]
+    ],
+    "angular": [
+      ["easy", "What is a component in Angular, and what is it made of?"],
+      ["medium", "What is dependency injection in Angular, and why is it useful?"],
+      ["hard", "Explain how change detection works in Angular and how you can make it more efficient."]
+    ],
+    "node.js": [
+      ["easy", "Why is Node.js described as single-threaded, and what does that mean for your code?"],
+      ["medium", "What is middleware in an Express application? Give an example of what it can do."],
+      ["hard", "How does Node.js handle many requests at the same time, and what can block it?"]
+    ],
+    "html": [
+      ["easy", "What is semantic HTML, and why does it matter?"],
+      ["medium", "How would you make a web page accessible to people who use screen readers?"],
+      ["hard", "What happens in the browser between receiving an HTML file and showing the page on screen?"]
+    ],
+    "css": [
+      ["easy", "What is the CSS box model?"],
+      ["medium", "What is the difference between Flexbox and CSS Grid, and when would you use each?"],
+      ["hard", "How does CSS specificity work, and how do you avoid fighting with it in a large project?"]
+    ],
+    "django": [
+      ["easy", "What is the Django ORM, and what problem does it solve?"],
+      ["medium", "What are Django migrations, and how do you use them in a team?"],
+      ["hard", "How would you reduce the number of database queries in a slow Django view?"]
+    ],
+    "flask": [
+      ["easy", "What is a route in Flask, and how do you define one?"],
+      ["medium", "What is the application context in Flask, and why does it exist?"],
+      ["hard", "How would you structure a larger Flask application, and why would you use blueprints?"]
+    ],
+    "fastapi": [
+      ["easy", "Why do many developers choose FastAPI for building APIs?"],
+      ["medium", "How does FastAPI use Pydantic models for validating requests and responses?"],
+      ["hard", "What is the difference between an async and a normal function in FastAPI, and when does the choice matter?"]
+    ],
+    "spring boot": [
+      ["easy", "What does Spring Boot simplify compared with plain Spring?"],
+      ["medium", "What is dependency injection in Spring, and how does Spring Boot configure it for you?"],
+      ["hard", "How would you handle transactions and exceptions consistently across a Spring Boot REST API?"]
+    ],
+    "docker": [
+      ["easy", "What is the difference between a Docker image and a Docker container?"],
+      ["medium", "How do volumes work in Docker, and why would you use one?"],
+      ["hard", "How would you make a Docker image smaller and more secure?"]
+    ],
+    "git": [
+      ["easy", "What is the difference between git merge and git rebase?"],
+      ["medium", "How do you resolve a merge conflict?"],
+      ["hard", "You pushed a bad commit to the main branch. How would you undo it safely in a team?"]
+    ],
+    "aws": [
+      ["easy", "What is the difference between EC2 and S3?"],
+      ["medium", "What is an IAM role, and why is it better than sharing access keys?"],
+      ["hard", "How would you design a highly available web application on AWS?"]
+    ],
+    "linux": [
+      ["easy", "How do you check which process is using a lot of memory on a Linux system?"],
+      ["medium", "What do the permissions rwxr-xr-- mean on a Linux file?"],
+      ["hard", "A Linux server is running out of disk space. How would you find the cause and fix it?"]
+    ],
+    "machine learning": [
+      ["easy", "What is the difference between supervised and unsupervised learning?"],
+      ["medium", "What is overfitting, and how can you detect and reduce it?"],
+      ["hard", "How would you choose evaluation metrics for a model where one class is very rare?"]
+    ],
+    "pandas": [
+      ["easy", "What is the difference between a Series and a DataFrame in pandas?"],
+      ["medium", "How do you handle missing values in a pandas DataFrame?"],
+      ["hard", "How would you work with a dataset that is too large to fit in memory using pandas?"]
+    ],
+    "rest api": [
+      ["easy", "What do the HTTP methods GET, POST, PUT and DELETE mean in a REST API?"],
+      ["medium", "What is the difference between PUT and PATCH, and what does it mean for a request to be idempotent?"],
+      ["hard", "How would you design versioning, pagination and error handling for a public REST API?"]
+    ],
+    "data structures": [
+      ["easy", "What is the difference between a stack and a queue?"],
+      ["medium", "How does a hash table work, and what is its time complexity for lookups?"],
+      ["hard", "When would you choose a balanced tree over a hash table, and why?"]
+    ],
+    "object oriented programming": [
+      ["easy", "What are the four pillars of object oriented programming?"],
+      ["medium", "What is the difference between inheritance and composition, and which do you prefer?"],
+      ["hard", "Explain the SOLID principles and give an example of one being violated."]
+    ]
+  }
+}

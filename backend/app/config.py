@@ -43,6 +43,13 @@ class Settings(BaseSettings):
     # Job descriptions and matching
     max_job_descriptions_per_user: int = 10
     use_embeddings: bool = True
+    
+    # LLM (any OpenAI-compatible provider; the defaults are for Groq's free tier)
+    llm_api_key: str = ""
+    llm_base_url: str = "https://api.groq.com/openai/v1"
+    llm_model: str = "llama-3.3-70b-versatile"
+    llm_timeout_seconds: int = 30
+    llm_max_retries: int = 2
 
     @model_validator(mode="after")
     def check_production_secret(self):
