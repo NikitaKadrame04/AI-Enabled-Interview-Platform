@@ -75,3 +75,9 @@ def isolated_upload_dir(tmp_path, monkeypatch):
 def keyword_similarity_only(monkeypatch):
     """Tests never download or load the embedding model; they use the TF-IDF method."""
     monkeypatch.setattr(get_settings(), "use_embeddings", False)
+
+
+@pytest.fixture(autouse=True)
+def no_real_llm(monkeypatch):
+    """No test can reach the real language model, whatever is in backend/.env."""
+    monkeypatch.setattr(get_settings(), "llm_api_key", "")

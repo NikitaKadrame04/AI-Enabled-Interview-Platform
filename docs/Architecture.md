@@ -121,3 +121,14 @@ Text similarity uses the `all-MiniLM-L6-v2` model, and falls back to TF-IDF keyw
 model cannot be loaded. If the job lists no known skills, the score is text similarity only. Missing skills
 keep the order in which the job mentions them, and the first eight become the suggested topics for
 question generation. The frontend page is `/resume-jobs`.
+
+## Language model and fallback questions
+
+- `backend/app/services/llm.py` is the only file that talks to an LLM provider. It uses any OpenAI-compatible
+  chat endpoint (default: Groq free tier, `llama-3.3-70b-versatile`), retries rate limits and temporary
+  errors twice, and raises `LLMError` with a message that never contains the API key.
+- `backend/app/services/question_bank.py` and `backend/app/data/question_bank.json` hold 121 built-in
+  questions (HR, behavioral, situational, technical, and 25 skills at three difficulty levels). They are
+  answerable out loud and are used whenever the model is not configured or fails.
+- Settings: `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` in `backend/.env`. The key is never committed.
+- Manual check: `python -m scripts.check_llm` from `backend`.
