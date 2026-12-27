@@ -28,8 +28,9 @@ def _load():
     insensitive: dict[str, str] = {}
     sensitive: dict[str, str] = {}
     names: list[str] = []
+    soft: set[str] = set()
 
-    for entries in data["categories"].values():
+    for category, entries in data["categories"].items():
         for entry in entries:
             case_sensitive = entry.startswith("^")
             aliases_only = entry.startswith("~")
@@ -38,6 +39,8 @@ def _load():
             if canonical in names:
                 raise ValueError(f"Duplicate skill in skills.json: {canonical}")
             names.append(canonical)
+            if category == "soft_skills":
+                soft.add(canonical)
 
             target = sensitive if case_sensitive else insensitive
             for term in parts[1:] if aliases_only else parts:
@@ -50,13 +53,17 @@ def _load():
         _build_matcher(insensitive, re.IGNORECASE, True, _AFTER_INSENSITIVE),
         _build_matcher(sensitive, 0, False, _AFTER_SENSITIVE),
     ]
-    return [m for m in matchers if m], names
+    
+    return [m for m in matchers if m], names, soft
 
 
 def skill_names() -> list[str]:
     """All canonical skill names the extractor knows."""
     return list(_load()[1])
 
+def is_soft_skill(name: str) -> bool:
+    """True for skills like communication or teamwork (the 'soft_skills' group in skills.json)."""
+    return name in _load()[2]
 
 def find_skill_positions(text: str) -> dict[str, int]:
     """Map each known skill found in the text to the position of its first mention."""

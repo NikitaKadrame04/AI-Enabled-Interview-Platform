@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, DateTime, ForeignKey, String, Text
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -35,6 +35,10 @@ class User(Base):
     )
     
     job_descriptions: Mapped[list["JobDescription"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+
+    interviews: Mapped[list["InterviewSession"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 
@@ -89,3 +93,47 @@ class JobDescription(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     user: Mapped["User"] = relationship(back_populates="job_descriptions")
+
+
+
+class InterviewSession(Base):
+    """One prepared mock interview: its settings and its questions."""
+
+    __tablename__ = "interview_sessions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # If the resume or job description is deleted later, the interview is kept and these become empty.
+    resume_id: Mapped[int | None] = mapped_column(ForeignKey("resumes.id", ondelete="SET NULL"), default=None)
+    job_id: Mapped[int | None] = mapped_column(ForeignKey("job_descriptions.id", ondelete="SET NULL"), default=None)
+    interview_type: Mapped[str] = mapped_column(String(20))
+    difficulty: Mapped[str] = mapped_column(String(10))  # the base level after "auto" is resolved
+    experience_level: Mapped[str] = mapped_column(String(20))
+    target_role: Mapped[str | None] = mapped_column(String(100), default=None)
+    num_questions: Mapped[int] = mapped_column()
+    seconds_per_answer: Mapped[int] = mapped_column()
+    question_source: Mapped[str] = mapped_column(String(10))  # "llm", "bank" or "mixed"
+    status: Mapped[str] = mapped_column(String(20), default="ready")
+    consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+    user: Mapped["User"] = relationship(back_populates="interviews")
+    questions: Mapped[list["InterviewQuestion"]] = relationship(
+        back_populates="session", cascade="all, delete-orphan", order_by="InterviewQuestion.position"
+    )
+
+
+class InterviewQuestion(Base):
+    __tablename__ = "interview_questions"
+    __table_args__ = (UniqueConstraint("session_id", "position"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True)
+    position: Mapped[int] = mapped_column()  # 1, 2, 3 ... in the order they are asked
+    text: Mapped[str] = mapped_column(Text)
+    question_type: Mapped[str] = mapped_column(String(20))
+    difficulty: Mapped[str] = mapped_column(String(10))
+    skill: Mapped[str | None] = mapped_column(String(100), default=None)
+    source: Mapped[str] = mapped_column(String(10))  # "llm" or "bank"
+
+    session: Mapped["InterviewSession"] = relationship(back_populates="questions")
