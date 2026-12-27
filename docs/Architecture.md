@@ -10,7 +10,6 @@ Components
 | Vision | OpenCV, MediaPipe | Frame sampling and face landmarks |
 | NLP / LLM | sentence-transformers, free-tier LLM through one wrapper | Question generation, answer evaluation, feedback |
 
-
 ## Input rule
 Answers are given only as video recordings with audio. There is no text-answer mode.
 The browser's live captions are used only to help the AI decide on a follow-up question
@@ -81,6 +80,8 @@ wrong email and wrong password give the same error message.
 | PUT | /profile/me | Replace name and the three preferences (invalid levels or types return 422) |
 | resumes | id, user_id (foreign key to users), original_name, stored_name, raw_text, skills, sections, experience_years, created_at | one user may keep up to 5; deleted together with the user |
 | job_descriptions | id, user_id (foreign key to users), title, raw_text, skills, required_experience_years, created_at | up to 10 per user; deleted together with the user |
+| interview_sessions | id, user_id, resume_id, job_id, interview_type, difficulty, experience_level, target_role, num_questions, seconds_per_answer, question_source, status, consent_at, created_at | resume_id and job_id become empty if those items are deleted; deleted together with the user |
+| interview_questions | id, session_id, position, text, question_type, difficulty, skill, source | deleted together with the session |
 
 There is no user id in the URL, so a user can only read and edit their own profile.
 
@@ -132,3 +133,20 @@ question generation. The frontend page is `/resume-jobs`.
   answerable out loud and are used whenever the model is not configured or fails.
 - Settings: `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` in `backend/.env`. The key is never committed.
 - Manual check: `python -m scripts.check_llm` from `backend`.
+
+
+## Interview setup and question generation
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | /interviews | Prepare an interview (consent required) and generate its questions |
+| GET | /interviews | List the user's prepared interviews |
+| GET | /interviews/{id} | One interview with its questions |
+
+Flow: validate settings and consent, load the optional resume and job description, resolve the experience level
+and role (request, then profile, then job title), plan one slot per question (type, difficulty, skill), ask the AI
+model for the question texts, validate them, and fill any slot the model could not fill from the built-in bank.
+Difficulty ramps up: the first question one level easier, the last quarter one level harder than the base level
+(fresher easy, junior and mid medium, senior hard, unless chosen). Only a cleaned excerpt of the resume and job
+(no email addresses, phone numbers or links) is sent to the AI provider. At most 10 interviews can be prepared
+per hour per user. The frontend page is `/interview-setup`.

@@ -7,6 +7,7 @@ const LINKS = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/profile', label: 'Profile' },
   { to: '/resume-jobs', label: 'Resume and JD' },
+  { to: '/interview-setup', label: 'New interview' },
 ]
 
 export default function Layout() {

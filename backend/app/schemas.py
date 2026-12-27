@@ -127,7 +127,6 @@ class ResumeDetail(BaseModel):
     created_at: datetime
 
 
-
 class JobDescriptionCreate(BaseModel):
     title: str = Field(min_length=2, max_length=150)
     text: str = Field(min_length=50, max_length=10000)
@@ -182,3 +181,85 @@ class MatchResult(BaseModel):
     required_experience_years: int | None
     experience_gap_years: int | None
     notes: list[str]
+
+
+
+class InterviewCreate(BaseModel):
+    interview_type: str
+    difficulty: str = "auto"
+    num_questions: int = Field(default=5, ge=3, le=10)
+    seconds_per_answer: int = Field(default=120, ge=30, le=300)
+    resume_id: int | None = None
+    job_id: int | None = None
+    target_role: str | None = Field(default=None, max_length=100)
+    experience_level: str | None = None
+    consent: bool
+
+    @field_validator("interview_type")
+    @classmethod
+    def check_type(cls, value: str) -> str:
+        if value not in INTERVIEW_TYPES:
+            raise ValueError(f"Interview type must be one of: {', '.join(INTERVIEW_TYPES)}")
+        return value
+
+    @field_validator("difficulty")
+    @classmethod
+    def check_difficulty(cls, value: str) -> str:
+        if value not in ("auto", "easy", "medium", "hard"):
+            raise ValueError("Difficulty must be auto, easy, medium or hard")
+        return value
+
+    @field_validator("experience_level")
+    @classmethod
+    def check_level(cls, value: str | None) -> str | None:
+        if value is not None and value not in EXPERIENCE_LEVELS:
+            raise ValueError(f"Experience level must be one of: {', '.join(EXPERIENCE_LEVELS)}")
+        return value
+
+    @field_validator("target_role")
+    @classmethod
+    def clean_role(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = " ".join(value.split())
+        return value or None
+
+    @field_validator("consent")
+    @classmethod
+    def check_consent(cls, value: bool) -> bool:
+        if value is not True:
+            raise ValueError("You must agree to the recording and data-use notice to start an interview")
+        return value
+
+
+class InterviewQuestionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    position: int
+    text: str
+    question_type: str
+    difficulty: str
+    skill: str | None
+    source: str
+
+
+class InterviewSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    interview_type: str
+    difficulty: str
+    experience_level: str
+    target_role: str | None
+    num_questions: int
+    seconds_per_answer: int
+    question_source: str
+    status: str
+    created_at: datetime
+
+
+class InterviewDetail(InterviewSummary):
+    resume_id: int | None
+    job_id: int | None
+    consent_at: datetime
+    questions: list[InterviewQuestionOut]

@@ -8,6 +8,7 @@ import NotFound from './pages/NotFound'
 import Profile from './pages/Profile'
 import Register from './pages/Register'
 import ResumeJobs from "./pages/ResumeJobs";
+import InterviewSetup from "./pages/InterviewSetup";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/resume-jobs" element={<ResumeJobs />} />
+            <Route path="/interview-setup" element={<InterviewSetup />} />
           </Route>
         </Route>
 

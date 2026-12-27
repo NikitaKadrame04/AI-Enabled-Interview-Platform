@@ -50,6 +50,9 @@ class Settings(BaseSettings):
     llm_model: str = "llama-3.3-70b-versatile"
     llm_timeout_seconds: int = 30
     llm_max_retries: int = 2
+    
+    # Interviews
+    max_interviews_per_hour: int = 10
 
     @model_validator(mode="after")
     def check_production_secret(self):

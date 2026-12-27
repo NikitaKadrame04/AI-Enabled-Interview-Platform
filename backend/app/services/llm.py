@@ -52,7 +52,7 @@ def complete(
     "model": settings.llm_model,
     "messages": messages,
     "temperature": temperature,
-    "max_completion_tokens": max_tokens,
+    "max_tokens": max_tokens,
     }
 
 # Configure Groq GPT-OSS reasoning models.

@@ -3,6 +3,7 @@ from app.services.skill_extractor import (
     extract_experience_years,
     extract_skills,
     extract_skills_in_order,
+    is_soft_skill,
     skill_names,
 )
 
@@ -71,3 +72,8 @@ def test_skills_in_order_of_first_mention():
     text = "We need SQL first, then Python, and later SQL again with Docker."
     assert extract_skills_in_order(text) == ["sql", "python", "docker"]
     assert extract_skills(text) == ["docker", "python", "sql"]  # extract_skills stays alphabetical
+
+
+def test_soft_skills_are_recognised():
+    assert is_soft_skill("communication") and is_soft_skill("teamwork")
+    assert not is_soft_skill("python") and not is_soft_skill("sql")
