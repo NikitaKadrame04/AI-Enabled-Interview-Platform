@@ -150,3 +150,14 @@ Difficulty ramps up: the first question one level easier, the last quarter one l
 (fresher easy, junior and mid medium, senior hard, unless chosen). Only a cleaned excerpt of the resume and job
 (no email addresses, phone numbers or links) is sent to the AI provider. At most 10 interviews can be prepared
 per hour per user. The frontend page is `/interview-setup`.
+
+
+## Interview room (frontend)
+
+Route `/interview/:id`. Steps: device check, intro, then for each question: asking (question read aloud with
+the browser voice, also shown as text), a 3-second countdown, recording (video and audio through
+`MediaRecorder`, at the time chosen on the setup page, finishable after 5 seconds), and answered; then the end
+screen. The steps are a state machine in `src/lib/roomFlow.js`. The camera stream is owned by the page and is
+always stopped when the page is left. Each answer is recorded separately (about 1 Mbps, WebM where supported)
+and starts only after the question audio has finished. In this stage recordings stay in browser memory.
+Unit tests: `cd frontend && npm test`.

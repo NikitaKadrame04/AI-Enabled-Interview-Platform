@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import { getInterview } from "../api/interviews";
 import { describeError, formatDate } from "../lib/format";
@@ -56,13 +57,18 @@ export default function InterviewList({ interviews }) {
                     {SOURCE_LABELS[item.question_source]} · {formatDate(item.created_at)}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => toggle(item.id)}
-                  className="text-sm font-medium text-indigo-600 hover:underline"
-                >
-                  {openId === item.id ? "Hide questions" : "Show questions"}
-                </button>
+                <div className="flex gap-4 text-sm">
+                  <Link to={`/interview/${item.id}`} className="font-medium text-green-700 hover:underline">
+                    Start interview
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => toggle(item.id)}
+                    className="font-medium text-indigo-600 hover:underline"
+                  >
+                    {openId === item.id ? "Hide questions" : "Show questions"}
+                  </button>
+                </div>
               </div>
               {openId === item.id && (
                 <div className="mt-3">
